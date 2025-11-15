@@ -1,15 +1,19 @@
-# Curebidy - Plateforme E-commerce Bien-être
+# 🇨🇦 Curebidy Canada - Plateforme E-commerce Bien-être / Wellness E-commerce Platform
 
-Application e-commerce complète dédiée aux cures minceur, beauté et bien-être.
+Application e-commerce complète dédiée aux cures minceur, beauté et bien-être, optimisée pour le marché canadien avec support bilingue (EN/FR).
+
+Complete e-commerce platform for wellness, beauty and health products, optimized for the Canadian market with bilingual support (EN/FR).
 
 ## 🚀 Architecture
 
 - **Backend**: Django 5 + Django REST Framework
 - **Frontend**: React 18 + Next.js 14 + Tailwind CSS
-- **Base de données**: PostgreSQL
-- **Authentification**: JWT
-- **Paiements**: Stripe
-- **Déploiement**: Docker Compose
+- **Base de données / Database**: PostgreSQL
+- **Authentification / Auth**: JWT
+- **Paiements / Payments**: Stripe (CAD)
+- **Déploiement / Deployment**: Docker Compose, Vercel
+- **Internationalisation / i18n**: Anglais / Français (EN/FR)
+- **Devise / Currency**: Dollars Canadiens (CAD)
 
 ## 📁 Structure du projet
 
@@ -73,17 +77,20 @@ npm run dev
 - **Backend API**: http://localhost:8000
 - **Admin Django**: http://localhost:8000/admin
 
-## 📊 Modules implémentés
+## 📊 Modules implémentés / Implemented Modules
 
-- ✅ Utilisateurs et authentification
-- ✅ Catalogue produits avec catégories
-- ✅ Panier et commandes
-- ✅ Paiements Stripe
-- ✅ Programmes de cures personnalisés
-- ✅ Articles et conseils
-- ✅ Avis clients
-- ✅ Dashboard admin
-- ✅ Recherche et filtres
+- ✅ Utilisateurs et authentification / Users & authentication
+- ✅ Catalogue produits avec catégories / Product catalog with categories
+- ✅ Panier et commandes / Cart & orders
+- ✅ Paiements Stripe (CAD) / Stripe payments (CAD)
+- ✅ Programmes de cures personnalisés / Personalized wellness programs
+- ✅ Articles et conseils / Articles & tips
+- ✅ Avis clients / Customer reviews
+- ✅ Dashboard admin / Admin dashboard
+- ✅ Recherche et filtres / Search & filters
+- ✅ **Support bilingue EN/FR** / **Bilingual support EN/FR**
+- ✅ **Taxes canadiennes (GST/HST/PST)** / **Canadian taxes**
+- ✅ **Optimisé pour le Canada** / **Optimized for Canada**
 
 ## 🔧 Configuration Stripe
 
@@ -120,6 +127,53 @@ docker-compose down
 docker-compose build --no-cache
 ```
 
+## 🇨🇦 Déploiement pour le Canada / Canadian Deployment
+
+**📖 Guide complet de déploiement / Complete deployment guide:**
+Consultez `DEPLOYMENT_CANADA.md` pour des instructions détaillées.
+See `DEPLOYMENT_CANADA.md` for detailed instructions.
+
+### Quick Start:
+
+1. **Configuration:**
+   ```bash
+   cp .env.canada .env
+   # Éditez .env avec vos clés Stripe Canada / Edit .env with your Stripe Canada keys
+   ```
+
+2. **Installation:**
+   ```bash
+   npm install
+   npm run build
+   npm start
+   ```
+
+3. **Docker (Production):**
+   ```bash
+   docker-compose -f docker-compose.prod.yml up -d
+   ```
+
+## 🌍 Support Bilingue / Bilingual Support
+
+L'application supporte automatiquement:
+The application automatically supports:
+
+- 🇬🇧 **Anglais / English**
+- 🇫🇷 **Français / French**
+
+Les utilisateurs peuvent changer de langue via le sélecteur dans le header.
+Users can switch languages using the selector in the header.
+
+## 💳 Paiements Canadiens / Canadian Payments
+
+- ✅ Stripe configuré pour CAD / Stripe configured for CAD
+- ✅ Taxes canadiennes (GST/HST/PST) / Canadian taxes
+- ✅ Devise: $ CAD / Currency: $ CAD
+
 ## 📞 Support
 
-Pour toute question ou problème, consulter la documentation ou créer une issue.
+**Email:** support@curebidy.ca
+**Phone:** 1-800-WELLNESS
+
+Pour toute question ou problème, consulter `DEPLOYMENT_CANADA.md` ou créer une issue.
+For any questions or issues, see `DEPLOYMENT_CANADA.md` or create an issue.
