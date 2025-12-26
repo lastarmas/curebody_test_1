@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS blog_posts;
+DROP TABLE IF EXISTS cure_products;
+DROP TABLE IF EXISTS cures;
+DROP TABLE IF EXISTS reviews;

@@ -1,0 +1,60 @@
+[package]
+name = "curebidy-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Curebidy - Backend API pour plateforme e-commerce bien-être"
+authors = ["Curebidy Team"]
+
+[dependencies]
+# Web Framework
+axum = { version = "0.7", features = ["macros", "multipart"] }
+axum-extra = { version = "0.9", features = ["cookie", "typed-header"] }
+tower = { version = "0.4", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "fs"] }
+
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Database
+diesel = { version = "2.1", features = ["postgres", "r2d2", "chrono", "serde_json", "uuid"] }
+diesel_migrations = "2.1"
+r2d2 = "0.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Authentication
+jsonwebtoken = "9.2"
+argon2 = "0.5"
+rand = "0.8"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# Configuration
+dotenvy = "0.15"
+config = "0.14"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Stripe
+stripe-rust = "0.28"
+
+# Email (optional)
+lettre = { version = "0.11", features = ["tokio1-native-tls"] }
+
+[dev-dependencies]
+tokio-test = "0.4"

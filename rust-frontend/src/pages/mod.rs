@@ -1,0 +1,23 @@
+mod home;
+mod products;
+mod product_detail;
+mod category;
+mod cures;
+mod cure_detail;
+mod cart;
+mod auth;
+mod account;
+mod orders;
+mod not_found;
+
+pub use home::*;
+pub use products::*;
+pub use product_detail::*;
+pub use category::*;
+pub use cures::*;
+pub use cure_detail::*;
+pub use cart::*;
+pub use auth::*;
+pub use account::*;
+pub use orders::*;
+pub use not_found::*;

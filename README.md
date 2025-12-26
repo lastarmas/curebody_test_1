@@ -4,6 +4,19 @@ Application e-commerce complète dédiée aux cures minceur, beauté et bien-êt
 
 ## 🚀 Architecture
 
+Le projet supporte deux stacks technologiques:
+
+### Stack Rust (Nouveau)
+- **Backend**: Axum + Diesel (Rust)
+- **Frontend**: Leptos + WASM (Rust)
+- **Base de données**: PostgreSQL
+- **Authentification**: JWT
+- **Paiements**: Stripe
+- **Déploiement**: Docker Compose
+
+👉 Voir [RUST_STACK.md](./RUST_STACK.md) pour la documentation complète du stack Rust.
+
+### Stack Original
 - **Backend**: Django 5 + Django REST Framework
 - **Frontend**: React 18 + Next.js 14 + Tailwind CSS
 - **Base de données**: PostgreSQL
@@ -15,11 +28,16 @@ Application e-commerce complète dédiée aux cures minceur, beauté et bien-êt
 
 ```
 curebidy/
-├── backend/                 # Django API
-├── frontend/               # React/Next.js App
-├── docker-compose.yml      # Configuration Docker
-├── .env.example           # Variables d'environnement
-└── README.md
+├── backend/                     # Django API (stack original)
+├── frontend/                    # React/Next.js App (stack original)
+├── rust-backend/                # Axum API (stack Rust)
+├── rust-frontend/               # Leptos App (stack Rust)
+├── docker-compose.yml           # Docker stack original
+├── docker-compose.rust.yml      # Docker stack Rust
+├── Makefile                     # Commandes utilitaires
+├── .env.example                 # Variables d'environnement
+├── README.md                    # Documentation principale
+└── RUST_STACK.md               # Documentation stack Rust
 ```
 
 ## 🛠 Installation et déploiement local

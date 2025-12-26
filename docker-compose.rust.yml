@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: curebidy_postgres
+    environment:
+      POSTGRES_USER: curebidy_user
+      POSTGRES_PASSWORD: curebidy_password
+      POSTGRES_DB: curebidy
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curebidy_user -d curebidy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - curebidy_network
+
+  # Redis for caching/sessions
+  redis:
+    image: redis:7-alpine
+    container_name: curebidy_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - curebidy_network
+
+  # Rust Backend (Axum + Diesel)
+  backend:
+    build:
+      context: ./rust-backend
+      dockerfile: Dockerfile
+    container_name: curebidy_rust_backend
+    environment:
+      DATABASE_URL: postgres://curebidy_user:curebidy_password@postgres:5432/curebidy
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+      RUST_LOG: curebidy_backend=debug,tower_http=debug
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_xxx}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_xxx}
+      FRONTEND_URL: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - curebidy_network
+
+  # Rust Frontend (Leptos + WASM)
+  frontend:
+    build:
+      context: ./rust-frontend
+      dockerfile: Dockerfile
+    container_name: curebidy_rust_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - curebidy_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  curebidy_network:
+    driver: bridge
